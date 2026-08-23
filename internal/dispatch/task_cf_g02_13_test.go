@@ -1,0 +1,3 @@
+package dispatch_test
+import("context";"errors";"github.com/VanceMichael/computeflow/internal/dispatch";"github.com/VanceMichael/computeflow/internal/domain";"github.com/VanceMichael/computeflow/internal/testsupport";"testing")
+func TestComputeFlowResponderReleaseRejectsStaleVersion(t *testing.T){f:=testsupport.New(t);r:=f.Responder("dispatcher");if _,err:=f.Store.DB.Exec("UPDATE responders SET state='busy' WHERE id=?",r.ID);err!=nil{t.Fatal(err)};if err:=dispatch.New(f.Store).Release(context.Background(),r.ID,9);!errors.Is(err,domain.ErrConflict){t.Fatalf("got %v",err)}}
