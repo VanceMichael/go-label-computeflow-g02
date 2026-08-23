@@ -1,0 +1,3 @@
+package worker_test
+import("context";"errors";"github.com/VanceMichael/computeflow/internal/worker";"testing")
+func TestComputeFlowChecksStopAtFirstFailedDependency(t *testing.T){want:=errors.New("dependency");called:=false;err:=worker.RunChecks(context.Background(),func(context.Context)error{return want},func(context.Context)error{called=true;return nil});if !errors.Is(err,want){t.Fatalf("got %v",err)};if called{t.Fatal("later check ran")}}
