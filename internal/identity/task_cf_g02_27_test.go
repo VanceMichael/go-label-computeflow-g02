@@ -1,0 +1,3 @@
+package identity_test
+import("context";"errors";"github.com/VanceMichael/computeflow/internal/domain";"github.com/VanceMichael/computeflow/internal/identity";"github.com/VanceMichael/computeflow/internal/testsupport";"testing";"time")
+func TestComputeFlowRevokedSessionCannotAuthenticate(t *testing.T){f:=testsupport.New(t);s:=identity.New(f.Store,time.Hour);_,token,err:=s.Login(context.Background(),f.Port.ID,f.User.Email,f.Now);if err!=nil{t.Fatal(err)};if err:=s.Logout(context.Background(),token,f.Now);err!=nil{t.Fatal(err)};if _,err:=s.Authenticate(context.Background(),token,f.Now);!errors.Is(err,domain.ErrUnauthorized){t.Fatalf("got %v",err)}}
