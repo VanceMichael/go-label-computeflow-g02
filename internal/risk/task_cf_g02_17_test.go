@@ -1,0 +1,3 @@
+package risk_test
+import("context";"errors";"fmt";"github.com/VanceMichael/computeflow/internal/domain";"github.com/VanceMichael/computeflow/internal/risk";"testing")
+func TestComputeFlowRiskDependencyKeepsUnavailableContract(t *testing.T){err:=errors.New("remote down");_,got:=risk.New(risk.StaticVerifier{Err:err}).Assess(context.Background(),"job");if !errors.Is(got,domain.ErrUnavailable){t.Fatalf("got %v",got)};if errors.Is(got,err){t.Fatal("internal dependency error leaked")};_ = fmt.Sprintf("%v",got)}
